@@ -1,40 +1,49 @@
-# 🛒 Backend - Entrega 1 (Products & Carts API)
+# Entrega 2 - Backend con WebSockets
 
-Servidor backend desarrollado con **Node.js** y **Express** que permite gestionar productos y carritos de compra mediante una API REST, con persistencia en archivos JSON.
+## Descripción
+
+Este proyecto corresponde a la **Entrega N°2 del curso de Backend**.
+Se parte de la API desarrollada en la Entrega 1 y se agregan **vistas con Handlebars y actualización en tiempo real utilizando WebSockets (Socket.io)**.
+
+El sistema permite:
+
+* Gestionar productos y carritos mediante una API REST
+* Visualizar productos en una vista renderizada con Handlebars
+* Actualizar la lista de productos en tiempo real al agregar o eliminar productos
 
 ---
 
-## 🚀 Tecnologías usadas
+# Tecnologías utilizadas
 
-- Node.js  
-- Express  
-- File System (fs/promises)  
+* Node.js
+* Express
+* Express Handlebars
+* Socket.io
+* File System (persistencia en archivos JSON)
 
 ---
 
-## ⚙️ Instalación
+# Instalación
 
-1. Clonar el repositorio:
+1. Clonar el repositorio
+
 ```bash
-git clone <URL_DEL_REPO>
+git clone https://github.com/juanhernz/Entrega1_hernandez.git
 ```
 
-2. Entrar al proyecto:
-```bash
-cd nombre-del-proyecto
-```
+2. Instalar dependencias
 
-3. Instalar dependencias:
 ```bash
 npm install
 ```
 
-4. Ejecutar servidor:
+3. Ejecutar el servidor
+
 ```bash
-npm run dev
+node src/app.js
 ```
 
-Servidor corriendo en:
+El servidor se ejecutará en:
 
 ```
 http://localhost:8080
@@ -42,115 +51,132 @@ http://localhost:8080
 
 ---
 
-## 📂 Persistencia
-
-Los datos se almacenan en archivos:
+# Estructura del proyecto
 
 ```
-/data/products.json
-/data/carts.json
+src
+ ├── app.js
+ ├── managers
+ │    ├── ProductManager.js
+ │    └── CartManager.js
+ ├── routes
+ │    ├── products.router.js
+ │    ├── carts.router.js
+ │    └── views.router.js
+ ├── views
+ │    ├── layouts
+ │    │    └── main.handlebars
+ │    ├── home.handlebars
+ │    └── realTimeProducts.handlebars
+ └── public
+      └── js
+           └── realtime.js
 ```
 
 ---
 
-## 📌 Endpoints
+# Vistas
 
-### 🛒 Products
+## Home
 
-Base URL:
+Ruta:
+
 ```
-/api/products
+GET /
 ```
 
-#### Obtener todos los productos
+Muestra la lista de productos utilizando **Handlebars**.
+
+---
+
+## Real Time Products
+
+Ruta:
+
+```
+GET /realtimeproducts
+```
+
+Muestra la lista de productos y permite:
+
+* Agregar productos
+* Eliminar productos
+
+La lista se actualiza **automáticamente mediante WebSockets**.
+
+---
+
+# API Endpoints
+
+## Productos
+
 ```
 GET /api/products
 ```
 
-#### Obtener producto por ID
+Obtiene todos los productos.
+
 ```
 GET /api/products/:pid
 ```
 
-#### Crear producto
+Obtiene un producto por ID.
+
 ```
 POST /api/products
 ```
 
-Body ejemplo:
+Crea un producto.
 
-```json
-{
-  "title": "Remera",
-  "description": "Algodón",
-  "code": "REM-01",
-  "price": 12000,
-  "status": true,
-  "stock": 10,
-  "category": "ropa",
-  "thumbnails": ["img1.png"]
-}
-```
-
-#### Actualizar producto
 ```
 PUT /api/products/:pid
 ```
 
-Body ejemplo:
+Actualiza un producto.
 
-```json
-{
-  "price": 15000,
-  "stock": 5
-}
-```
-
-#### Eliminar producto
 ```
 DELETE /api/products/:pid
 ```
 
+Elimina un producto.
+
 ---
 
-### 🛒 Carts
+## Carritos
 
-Base URL:
-```
-/api/carts
-```
-
-#### Crear carrito
 ```
 POST /api/carts
 ```
 
-#### Obtener carrito por ID
+Crea un carrito.
+
 ```
 GET /api/carts/:cid
 ```
 
-#### Agregar producto al carrito
+Obtiene los productos de un carrito.
+
 ```
 POST /api/carts/:cid/product/:pid
 ```
 
-Si el producto ya existe en el carrito, se incrementa automáticamente su cantidad.
+Agrega un producto al carrito.
 
 ---
 
-## ✅ Funcionalidades
+# Persistencia
 
-- CRUD completo de productos  
-- Creación y consulta de carritos  
-- Persistencia en archivos JSON  
-- IDs autogenerados  
-- Uso de routers de Express  
+La información se guarda en archivos JSON dentro de la carpeta:
+
+```
+/data
+```
+
+* `products.json`
+* `carts.json`
 
 ---
 
-## 📎 Notas
+# Autor
 
-- No incluye implementación visual.  
-- Probado mediante Postman.  
-- No se incluye carpeta `node_modules` en el repositorio.
+Juan Hernandez
